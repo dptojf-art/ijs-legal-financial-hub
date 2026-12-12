@@ -2555,6 +2555,9 @@ const CONTAS_FC = [['banco', 'Banco'], ['caixa', 'Caixa']];
 const PAPEIS = {diretor:'Diretor de JF', vpi:'VPI', direcao:'Direção', equipa:'Equipa AF'};
 const CAMPOS_FC = {data:'Data', desc:'Descrição', ent:'Entrada', sai:'Saída'};
 UI.papel = 'equipa';
+function hubAdmin() { try { const E = window.parent !== window && window.parent.__EU; return !!E && E.perfil === 'admin'; } catch (e) { return false; } }
+function papelHub() { const p = hubAdmin() ? 'diretor' : 'equipa'; if (UI.papel !== p) { UI.papel = p; try { render(); } catch (e) {} } }
+setTimeout(papelHub, 300); setInterval(papelHub, 3000);
 function cx() { S.caixa = S.caixa || {anos:{}, coments:[], anexos:{}, hist:[], versao:0}; S.caixa.propostas = S.caixa.propostas || []; return S.caixa; }
 function anoCx(y) { const c = cx(); if (!c.anos[y]) { const ant = c.anos[y - 1] ? saldosMes(y - 1, 12) : null; c.anos[y] = {ini:{banco:ant?.banco.fim || 0, caixa:ant?.caixa.fim || 0}, linhas:[]}; } return c.anos[y]; }
 const temCx = y => !!cx().anos[y]?.linhas.length;
@@ -2651,7 +2654,7 @@ async function anexarCx(linha, file) { if (file.size > 15 * 1048576) return toas
 
 /* ---------- acesso: VPI e Direção editam; a equipa vê ---------- */
 async function hashPw(p) { const t = 'pf-ijs|' + p; try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) | 0; return 'x' + h; } }
-function desbloquear() { S.acesso = S.acesso || {};
+function desbloquear() { if (!hubAdmin()) return toast('Só o Diretor de JF pode alterar o Fluxo de Caixa. Podes comentar e propor.', true); S.acesso = S.acesso || {};
   const g = abrir({titulo:'Editar o Fluxo de Caixa', sub:'Editam o Diretor de JF, a VPI e a Direção. A entrada já é feita com a conta Google da IJS.', corpo:`<div class="form2 un"><label>Quem é<select id="un-p"><option value="diretor">Diretor de JF</option><option value="vpi">VPI</option><option value="direcao">Direção</option></select></label></div>`,
     acoes:[{l:'Cancelar', f:() => true}, {l:'Editar', cls:'pri', f:() => { const p = $('#un-p', g).value; UI.papel = p; registar('Edição aberta', PAPEIS[p]); render(); toast(`A editar como ${PAPEIS[p]}.`); }}]});
   (async () => { try { const c = window.claude || window.parent.claude, u = c && await c.use('user'), m = u && await u.me(), e = String(m?.email || '').toLowerCase(); const r = /^vpi[._@-]/.test(e) ? 'vpi' : /^dpto\.jf@|^diretor\.?jf/.test(e) ? 'diretor' : /^(presidente|presidencia|vpe|vp|direcao|tesour)/.test(e) ? 'direcao' : ''; if (r && $('#un-p', g)) $('#un-p', g).value = r; } catch (e) {} })(); }
@@ -2795,7 +2798,7 @@ function pagCaixa() {
     ${rev.length ? `<button class="ic-b aviso" data-a="ir-dados" data-v="importar" aria-label="${rev.length} pontos para rever">${ICO_ALERTA}<b>${rev.length}</b><span class="dica-t">${rev.length} ${rev.length > 1 ? 'pontos' : 'ponto'} para rever em ${MES[m - 1].toLowerCase()}</span></button>` : ''}
     ${pend.length ? `<button class="ic-b prop" data-a="props-ver" aria-label="${pend.length} propostas">${ICO_PROP}<b>${pend.length}</b><span class="dica-t">${pend.length} ${pend.length > 1 ? 'propostas' : 'proposta'} da equipa${ed ? ' para analisar' : ' à espera'}</span></button>` : ''}
     ${dica(ajudaCaixa())}
-    <button class="ic-b ${ed ? 'ed' : ''}" data-a="${ed ? 'bloquear' : 'desbloquear'}" aria-label="${ed ? 'Fechar edição' : 'Entrar como Diretor de JF, VPI ou Direção'}">${ed ? ICO_OPEN : ICO_LOCK}<span class="dica-t">${ed ? `A editar como ${PAPEIS[UI.papel]}. Clique para fechar.` : 'Entrar como Diretor de JF, VPI ou Direção'}</span></button></div>`;
+    <button class="ic-b" data-a="xls-fc" aria-label="Descarregar o Fluxo de Caixa em Excel" title="Descarregar em Excel"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13l4 5M13 13l-4 5"/></svg><span class="dica-t">Descarregar o Fluxo de Caixa em Excel</span></button></div>`;
   const cartao = ([k, nome]) => { const x = s[k], ls = A.linhas.filter(l => l.mes === m && l.conta === k), nc = somaA(ls, l => porResolver(l.id)), sf = ls.filter(l => !docsDe(l.id).length).length, np = pend.filter(p => p.conta === k || ls.some(l => l.id === p.linha)).length;
     return `<button class="rub gd-${k}" data-a="rub" data-v="${k}" aria-label="Abrir ${nome}"><span class="rub-c"><span class="rub-n"><i class="g-dot gd-${k}"></i>${nome}</span><span class="rub-bd">${nc ? `<em class="bd-c" title="Comentários por resolver">${ICO_CHAT}${nc}</em>` : ''}${np ? `<em class="bd-p" title="Propostas">${ICO_PROP}${np}</em>` : ''}</span></span>
       <span class="rub-v">${eur(x.fim)}</span>
@@ -3693,6 +3696,19 @@ async function relatorio(tipo) {
   await salvarFicheiro(`${emp} · ${tipo === 'mes' ? 'Relatório ' + nomeMes(y0, m) : 'Resumo ' + y0}.pdf`.replace(/[\\/:*?"<>|]/g, '-'), doc.output('blob')); registar('Relatório PDF', tipo);
 }
 /* ---------- Excel ---------- */
+async function exportarFC() {
+  try { await carregarLib('xlsx'); } catch (e) { return toast('Não foi possível carregar o Excel (sem internet?).', true); }
+  const wb = XLSX.utils.book_new(), anos = Object.keys(cx().anos || {}).sort();
+  if (!anos.length) return toast('O Fluxo de Caixa ainda não tem movimentos.', true);
+  for (const y of anos) { const A = cx().anos[y], L = [...A.linhas].sort((a, b) => (a.data || '').localeCompare(b.data || ''));
+    const aoa = [['Data', 'Mês', 'Conta', 'Descrição', 'Rubrica', 'Entrada (€)', 'Saída (€)', 'Documento', 'Origem', 'Comentários']];
+    L.forEach(l => { let nc = 0; try { nc = comsDe(l.id).length; } catch (e) {} aoa.push([l.data || '', MES[(l.mes || 1) - 1] || '', l.conta || '', l.desc || '', l.rub || l.cat || '', +l.ent || 0, +l.sai || 0, l.doc || '', l.origem || 'manual', nc]); });
+    const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [12, 11, 10, 44, 24, 13, 13, 18, 10, 12].map(w => ({wch:w})); XLSX.utils.book_append_sheet(wb, ws, 'Movimentos ' + y);
+    const sal = [['Mês', 'Saldo inicial (€)', 'Entradas (€)', 'Saídas (€)', 'Saldo final (€)']];
+    for (let m = 1; m <= 12; m++) { try { const t = saldosMes(+y, m).banco; if (t) sal.push([MES[m - 1], t.ini, t.ent, t.sai, t.fim]); } catch (e) {} }
+    const w2 = XLSX.utils.aoa_to_sheet(sal); w2['!cols'] = [14, 16, 14, 14, 16].map(w => ({wch:w})); XLSX.utils.book_append_sheet(wb, w2, 'Saldos ' + y); }
+  await salvarFicheiro(`Fluxo de Caixa IJS ${new Date().toISOString().slice(0, 10)}.xlsx`, new Blob([XLSX.write(wb, {type:'array', bookType:'xlsx'})])); registar('Exportação', 'Fluxo de Caixa em Excel');
+}
 async function exportarXls(tipo) {
   try { await carregarLib('xlsx'); } catch (e) { return toast('Não foi possível carregar o Excel (sem internet?).', true); }
   const y = UI.ano, m = UI.mes, wb = XLSX.utils.book_new(), add = (n, aoa) => { const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = aoa[0].map((_, i) => ({wch:i ? 14 : 40})); XLSX.utils.book_append_sheet(wb, ws, n.slice(0, 31)); };
@@ -3772,6 +3788,7 @@ document.addEventListener('click', async e => {
   else if (a === 'mes-cx') { UI.mes = +v; render(); }
   else if (a === 'ano-cx') { UI.ano += +v; render(); }
   else if (a === 'desbloquear') desbloquear();
+  else if (a === 'xls-fc') exportarFC();
   else if (a === 'bloquear') { UI.papel = 'equipa'; render(); toast('Edição fechada.'); }
   else if (a === 'papel') { if (podeEditar()) { UI.papel = 'equipa'; render(); toast('Edição fechada.'); } else { UI.area = 'caixa'; render(); } }
   else if (a === 'repor') reporLinha(v);
