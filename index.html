@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="IJS Hub"><meta name="theme-color" content="#0f1218"><script>window.IJS_V="13"</script><script src="config.js?v=10"></script>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="IJS Hub"><meta name="theme-color" content="#0f1218"><script>window.IJS_V="15"</script><script src="config.js?v=10"></script>
 <title>DEP. JF Central</title>
 <meta name="claude:search" content="Plataforma partilhada do departamento: tarefas por projeto e responsável, calendário de reuniões, fundos e candidaturas, fluxo de caixa com análise financeira e comentários. Várias pessoas usam ao mesmo tempo e veem as alterações em direto. Visual limpo, painéis flutuantes, acento azul claro.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -242,11 +242,13 @@ input:hover,textarea:hover{border-color:rgba(143,203,255,.3)}
  .card,.side,.pc,.t,.d,.seg,dialog,.zona,.col{background-color:#1a1f27!important}
  .card:hover,.dc-p:hover,.cal>div:not(.h):hover{transform:none!important}
 }
-</style><style>.nadm [data-a="nm"],.nadm [data-em],.nadm .pj-s{display:none!important}.nadm .pj-h{pointer-events:none}</style></head><body>
+</style><style>.nadm [data-a="nm"],.nadm [data-em],.nadm .pj-s{display:none!important}.nadm .pj-h{pointer-events:none}</style><style>.nadm .so-adm,.nadm #bkb{display:none!important}.ac-l{display:flex;flex-direction:column;gap:8px;margin-top:12px}.ac-i{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln);flex-wrap:wrap}.ac-x{color:var(--bad)!important}.ac-o{display:flex!important;flex-direction:row!important;text-align:left;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid var(--ln);margin-top:8px;cursor:pointer}.ac-o input[type=radio],.ac-o input[type=checkbox]{width:18px!important;flex:none;min-height:0;margin-top:4px}.ac-o small{display:block;color:var(--mu);font-size:13px;margin-top:2px}</style><style>.t-voa{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;box-shadow:0 20px 40px rgba(0,0,0,.6)!important;opacity:.95}.kan .t{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.col.sobre{outline:2px dashed var(--ac);outline-offset:-4px;background:rgba(143,203,255,.06)!important}
+.kan{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.cks{display:flex;flex-direction:column;gap:6px;margin:8px 0}.ck2{display:flex;align-items:center;gap:8px}.ck2 .ck-n{color:var(--mu);font-size:13px;min-width:18px}.ck2 input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none}.ck2 .ck-t{flex:1;min-height:36px;padding:6px 10px;background:transparent;border-color:transparent}.ck2 .ck-t:hover,.ck2 .ck-t:focus{border-color:var(--ln);background:var(--pn2)}.ck2.ok .ck-t{text-decoration:line-through;color:var(--mu)}.ck-x,.msg-x{min-height:0!important;padding:0 6px!important;font-size:16px;color:var(--mu)}.msg-x{float:right;margin-left:6px}.msg-x:hover,.ck-x:hover{color:var(--bad)}</style></head><body>
 <div class="nuv" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="app">
 <aside><div class="side"><h1>DEP. JF Central<small>Plataforma partilhada</small></h1>
-<nav id="nav"></nav><button class="l" data-a="bk" id="bkb" style="margin:8px 4px 4px;text-align:left">Guardar cópia na Drive</button><div class="st" id="st">A ligar à base partilhada…</div></div></aside>
+<nav id="nav"></nav><button class="l" data-a="bk" id="bkb" style="margin:8px 4px 4px;text-align:left">Cópia de segurança na Drive</button><div class="st" id="st">A ligar à base partilhada…</div></div></aside>
 <main id="m"><p class="empty">A carregar…</p></main><div id="subs"></div>
 </div>
 <button class="p fab" id="fab" aria-label="Adicionar">+</button>
@@ -341,7 +343,8 @@ window.__local=GS?0:1})();
 </script><script>
 {
 const PROJ=["Contabilidade","Contratos e Orçamentação","Análise Financeira","Gestão de Riscos Jurídicos"];
-const EST=["Por fazer","Em curso","Em revisão","Concluída"];
+const EST=["Por fazer","Em curso","Concluída"];
+const estT=t=>t.estado==="Em revisão"?"Em curso":(t.estado||"Por fazer");
 const FEST=["A analisar","Em preparação","Submetida","Aprovada","Rejeitada"];
 const RUB=["Quotas","Serviços","Fundos","Eventos","Fornecedores","Deslocações","Material","Bancário","Outros"];
 const VIEWS_OLD=[["inicio","Início"],["tarefas","Tarefas"],["reunioes","Reuniões"],["equipa","Equipa"],["fundos","Fundos"],["financas","Fluxo de caixa"],["analise","Análise financeira"],["comentarios","Comentários FC"]];
@@ -407,7 +410,7 @@ function fEq(p){if(!ADM())return toast("Só o Diretor de JF pode alterar as equi
  f=>save("pastas",{...c,mandato:f.mandato,semestre:f.semestre}))}
 function equipa(){
  return `<h2>Equipa</h2><p class="sub">Toca no nome do projeto para escolher o mandato e o semestre. Toca numa pessoa para ver as tarefas; em Editar mudas o nome, o papel ou retiras a pessoa.</p>
- <div class="bar"><span style="flex:1"></span><button class="p" data-a="nm">Adicionar pessoa</button></div>
+ <div class="bar"><span style="flex:1"></span><button class="so-adm" data-a="acc">Acessos e expulsões</button><button class="p" data-a="nm">Adicionar pessoa</button></div>
  <div class="g g2">${PROJ.map(p=>{const ms=S.membros.filter(m=>naEq(m,p)).sort((a,b)=>(b.papel==="Manager")-(a.papel==="Manager")),mx=Math.max(4,...ms.map(m=>S.tarefas.filter(t=>t.resp===m.id&&t.estado!=="Concluída").length));
  return `<div class="card" style="--c:${PC[p]}"><div class="meta" style="margin-bottom:6px"><span class="tag" style="background:color-mix(in srgb,${PC[p]} 16%,transparent);color:${PC[p]};font-weight:600">${PA[p]}</span><button type="button" class="pj-h" data-eqp="${esc(p)}"><h3 style="margin:0">${p}</h3><span class="pj-s">${esc(pjSel(p).m)} · ${esc(pjSel(p).s)} ▾</span></button><span style="flex:1"></span><span>${ms.length} pessoas</span></div>
  ${ms.map(m=>{const ts=S.tarefas.filter(t=>t.resp===m.id&&t.estado!=="Concluída"),a=ts.filter(t=>t.prazo&&t.prazo<hoje()).length;
@@ -518,7 +521,7 @@ function ligarDrive(pasta){const pinta=()=>{const w=$("#dsel");const o=w.classLi
  window.fxSobe=async files=>{if(!assets)return toast("Para anexar, abre a aplicação pelo link da IJS (com a conta Google).");const lb=$("#dfl");let ok=0;lb.className="anx a-car";lb.firstChild.textContent="A anexar… ";
   for(const f of files){try{const r=await assets.upload(f);if(!r||!r.id)throw new Error("sem resposta da Drive");const it={id:r.id,t:f.name,u:r.url||"https://drive.google.com/file/d/"+r.id+"/view",novo:1};if(pasta)window._fx=[it];else window._fx.push(it);ok++;pinta()}catch(e){toast("Não anexou "+f.name+": "+(e?.message||e))}}
   if(ok){lb.className="anx a-ok";lb.firstChild.textContent=(ok===1?"✓ Anexado ":"✓ "+ok+" anexados ")}else{lb.className="anx a-err";lb.firstChild.textContent="✕ Falhou "}setTimeout(()=>{if(lb.isConnected){lb.className="anx";lb.firstChild.textContent="📎 Anexar"}},4000)}}
-async function copiaDrive(){if(!mcp)return toast("Google Drive indisponível");toast("A guardar cópia na Drive…");
+async function copiaDrive(){if(!ADM())return toast("Só o Diretor de JF.");if(!mcp)return toast("Google Drive indisponível");toast("A guardar cópia na Drive…");
  try{const dados={exportado:new Date().toISOString(),...S};await mcp.callTool("Google Drive","create_file",{title:"DEP JF Central cópia "+hoje()+".json",textContent:JSON.stringify(dados,null,1),contentMimeType:"application/json",disableConversionToGoogleType:true,parentId:PASTA_BK});
   toast("Cópia guardada na Drive ("+hoje()+")")}catch(e){toast("Não foi possível guardar: "+(e?.message||""))}}
 function fPasta(p){const c=S.pastas.find(x=>x.id===PA[p])||{id:PA[p]};abrir(`<h3 style="margin:0">Pasta de ${p}</h3>`+campoDrive(c.f?[c.f]:[],true),()=>save("pastas",{...c,f:window._fx[0]||null}));ligarDrive(true)}
@@ -552,8 +555,26 @@ function tarefas(){
  <div class="meta" style="gap:8px">${ms.map(m=>`<button type="button" class="ch ${qa.resp===m.id?"on":""}" data-qr="${esc(m.id)}" style="--c:${c}"><i>${esc(ini(m.nome))}</i>${esc(m.nome.split(" ")[0])}</button>`).join("")||'<span class="note">Adiciona pessoas em Equipa.</span>'}
  <span style="flex:1"></span><div class="seg">${[["","Sem prazo"],[dAdd(1),"Amanhã"],[dAdd(3),"3 dias"],[dAdd(7),"1 semana"],[dAdd(14),"2 semanas"]].map(([v,l])=>`<button type="button" class="${qa.prazo===v?"on":""}" data-qp="${v}">${l}</button>`).join("")}</div><input type="hidden" id="qp" value="${esc(qa.prazo)}"><button class="p" data-a="qadd">Criar</button></div></div>
  <div class="bar" style="margin-top:14px"><div class="seg"><button class="${!fil.r?"on":""}" data-fr="">Todos</button>${ms.map(m=>`<button class="${fil.r===m.id?"on":""}" data-fr="${esc(m.id)}">${esc(m.nome.split(" ")[0])}</button>`).join("")}</div></div>
- <div class="kan" style="--c:${c}">${EST.map(e=>{const l=ts.filter(t=>t.estado===e).sort((a,b)=>(a.prazo||"9").localeCompare(b.prazo||"9"));
+ <div class="kan" style="--c:${c}">${EST.map(e=>{const l=ts.filter(t=>estT(t)===e).sort((a,b)=>(a.prazo||"9").localeCompare(b.prazo||"9"));
  return `<div class="col" data-col="${e}"><h3>${e}<span>${l.length}</span></h3>${l.map(cardT).join("")||'<p class="note" style="text-align:center">Sem tarefas</p>'}</div>`}).join("")}</div>`}
+/* ---------- Acessos e expulsões (só o Diretor) ---------- */
+async function fAcessos(){if(!ADM()||!window.__call)return toast("Só o Diretor de JF.");$("#fm").innerHTML='<div class="dc-vz"><span class="en-sp" style="display:inline-block"></span><p>A carregar…</p></div>';$("#dl").showModal();
+ let L;try{L=await window.__call("listarPessoas")}catch(e){$("#fm").innerHTML=`<p>${esc(e.message)}</p>`;return}
+ const est=p=>p.bloq===0?'<span class="tag" style="color:var(--bad)">Bloqueado para sempre</span>':p.bloq?`<span class="tag" style="color:var(--wa)">Bloqueado até ${new Date(p.bloq).toLocaleDateString("pt-PT")}</span>`:'<span class="tag" style="color:var(--ok)">Com acesso</span>';
+ $("#fm").innerHTML=`<button type="button" class="dl-x" onclick="this.closest('dialog').close()">✕</button><h3 style="margin:0">Acessos e expulsões</h3><p class="note">Todas as contas que já entraram na app. Só tu vês isto.</p>
+ <div class="ac-l">${L.map(p=>`<div class="ac-i"><div style="flex:1;min-width:0"><b>${esc(p.nome)}</b><div class="note">${esc(p.email)}${p.perfil==="admin"?" · Diretor":""}</div></div>${est(p)}${p.perfil==="admin"?"":p.bloq!=null?`<button type="button" data-desb="${esc(p.email)}">Desbloquear</button>`:`<button type="button" class="ac-x" data-exp="${esc(p.email)}" data-nm="${esc(p.nome)}">Expulsar</button>`}</div>`).join("")||'<p class="note">Ainda ninguém entrou.</p>'}</div>`}
+function fExpulsar(email,nome){$("#fm").innerHTML=`<button type="button" class="dl-x" onclick="this.closest('dialog').close()">✕</button><h3 style="margin:0">Expulsar ${esc(nome)}</h3><p class="note">${esc(email)}. A sessão termina já em todos os aparelhos.</p>
+ <label class="ac-o"><input type="radio" name="md" value="sair" checked><span><b>Só tirar agora</b><small>Termina a sessão. Pode voltar a entrar com um código novo.</small></span></label>
+ <label class="ac-o"><input type="radio" name="md" value="dias"><span><b>Bloquear durante <input type="number" id="acd" value="30" min="1" style="width:80px;display:inline-block;margin:0 6px"> dias</b><small>Não consegue entrar até lá. Depois volta a poder.</small></span></label>
+ <label class="ac-o"><input type="radio" name="md" value="sempre"><span><b>Bloquear para sempre</b><small>Nunca mais entra, até tu o desbloqueares.</small></span></label>
+ <label class="ac-o"><input type="checkbox" id="act" checked><span><b>Retirar também das equipas e das pastas da Drive</b><small>Sai dos projetos e perde o acesso às pastas partilhadas.</small></span></label>
+ <div class="bar" style="margin-top:10px"><span style="flex:1"></span><button type="button" data-a="acc">Voltar</button><button type="button" class="p" id="acgo" style="background:var(--bad);color:#1a0a0c">Expulsar</button></div>`;
+ $("#acgo").onclick=async()=>{const m=$("#fm [name=md]:checked").value,b=$("#acgo");b.disabled=true;b.textContent="A expulsar…";
+  try{const r=await window.__call("expulsar",email,m,+$("#acd").value||30,$("#act").checked);toast(`${nome} foi expulso${m==="sair"?"":m==="sempre"?" e bloqueado para sempre":" e bloqueado "+(+$("#acd").value)+" dias"}.`);fAcessos()}catch(e){toast(e.message);b.disabled=false;b.textContent="Expulsar"}}}
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-exp],[data-desb],[data-a='acc']");if(!t)return;
+ if(t.dataset.a==="acc"){e.stopPropagation();return fAcessos()}
+ if(t.dataset.exp)return fExpulsar(t.dataset.exp,t.dataset.nm);
+ if(t.dataset.desb){t.disabled=true;try{await window.__call("desbloquear",t.dataset.desb);toast("Desbloqueado.");fAcessos()}catch(x){toast(x.message);t.disabled=false}}},true);
 /* ---------- Documentos do projeto = pasta do projeto na Drive (lê e grava diretamente na Drive) ---------- */
 let dpasta="";const DRV={},DRVa={};
 const dKey=()=>proj+"|"+dpasta;
@@ -586,8 +607,19 @@ async function dcSobe(files){const lb=$("#dcl");if(!window.__call)return toast("
 /* a pasta aberta volta a ler a Drive quando voltas à app e a cada 30 s (vê o que outros puseram na Drive) */
 setInterval(()=>{if(!document.hidden&&view()==="tarefas"&&ptab==="docs"&&proj&&!document.querySelector("dialog[open]"))dCarrega(dKey(),true)},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&view()==="tarefas"&&ptab==="docs"&&proj)dCarrega(dKey(),true)});
+/* arrastar tarefas entre colunas: rato e dedo */
+(()=>{let st=null;const fim=()=>{if(!st)return;st.g&&st.g.remove();document.querySelectorAll(".col.sobre").forEach(c=>c.classList.remove("sobre"));st.el.style.opacity="";st=null};
+ document.addEventListener("pointerdown",e=>{const el=e.target.closest(".kan .t[data-t]");if(!el||e.button>0)return;st={el,id:el.dataset.t,x:e.clientX,y:e.clientY,on:false,tq:e.pointerType==="touch",t0:Date.now()}});
+ document.addEventListener("pointermove",e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+  if(!st.on){if(st.tq&&Date.now()-st.t0<250){if(Math.hypot(dx,dy)>8)st=null;return}if(Math.hypot(dx,dy)<6)return;st.on=true;const r=st.el.getBoundingClientRect();st.g=st.el.cloneNode(true);st.g.className+=" t-voa";st.g.style.width=r.width+"px";st.ox=st.x-r.left;st.oy=st.y-r.top;document.body.appendChild(st.g);st.el.style.opacity=".35"}
+  e.preventDefault();st.g.style.transform=`translate(${e.clientX-st.ox}px,${e.clientY-st.oy}px) rotate(2deg)`;
+  const c=document.elementFromPoint(e.clientX,e.clientY)?.closest(".col[data-col]");document.querySelectorAll(".col.sobre").forEach(x=>x!==c&&x.classList.remove("sobre"));if(c)c.classList.add("sobre")},{passive:false});
+ document.addEventListener("pointerup",e=>{if(!st)return;if(st.on){const c=document.elementFromPoint(e.clientX,e.clientY)?.closest(".col[data-col]"),t=S.tarefas.find(x=>x.id===st.id);
+   if(c&&t&&estT(t)!==c.dataset.col){const n={...t,estado:c.dataset.col,log:[...(t.log||[]),{d:Date.now(),a:me||"Equipa",t:"Estado: "+c.dataset.col}]};Object.assign(t,n);render();save("tarefas",n)}
+   const b=e=>{e.stopPropagation();e.preventDefault()};document.addEventListener("click",b,{capture:true,once:true});setTimeout(()=>document.removeEventListener("click",b,{capture:true}),50)}fim()});
+ document.addEventListener("pointercancel",fim)})();
 function cardT(t){const ck=t.check||[],f=ck.filter(c=>c.f).length,pr=t.estado==="Concluída"?100:ck.length?Math.round(f/ck.length*100):0,at=t.prazo&&t.prazo<hoje()&&t.estado!=="Concluída";
- return `<div class="t" style="--c:${PC[t.projeto]}" draggable="true" data-t="${esc(t.id)}"><h4>${esc(t.titulo)}</h4><div class="meta"><span class="mini" style="--c:${PC[t.projeto]}">${esc(ini(nome(t.resp)))}</span>${t.prazo?`<span class="tag ${at?"r":""}">${dt(t.prazo).slice(0,5)}</span>`:""}${t.prio==="Alta"?'<span class="tag r">Alta</span>':""}
+ return `<div class="t" style="--c:${PC[t.projeto]}" data-t="${esc(t.id)}"><h4>${esc(t.titulo)}</h4><div class="meta"><span class="mini" style="--c:${PC[t.projeto]}">${esc(ini(nome(t.resp)))}</span>${t.prazo?`<span class="tag ${at?"r":""}">${dt(t.prazo).slice(0,5)}</span>`:""}${t.prio==="Alta"?'<span class="tag r">Alta</span>':""}
  ${(t.mat||[]).length?`<span>${t.mat.length} materiais</span>`:""}${(t.ent||[]).length?`<span style="color:var(--ok)">${t.ent.length} entregas</span>`:""}${(t.conv||[]).length?`<span>${t.conv.length} msg</span>`:""}</div>${ck.length?`<div class="pg"><i style="width:${pr}%"></i></div>`:""}</div>`}
 const dAdd=n=>{const d=new Date();d.setDate(d.getDate()+n);return kd(d)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-qp]");if(!b)return;qa.prazo=b.dataset.qp;b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#qp").value=qa.prazo});
@@ -608,18 +640,21 @@ function pintaAba(){const t=S.tarefas.find(x=>x.id===tsel);if(!t){$("#aba").open
  <label class="anx" data-tka="${k}" title="Anexar documento do computador">📎 Anexar<input type="file" hidden data-up="${k}" multiple></label></div>`;
  $("#aba").innerHTML=`<div class="abah" style="--c:${c}"><div style="flex:1"><div class="meta"><span class="tag" style="background:color-mix(in srgb,${c} 20%,transparent);color:${c}">${esc(t.projeto)}</span><span>Distribuída a ${dt(t.distribuida||"")||"?"}${t.distPor?" por "+esc(t.distPor):""}</span></div>
  <input class="tt" id="at" value="${esc(t.titulo)}"></div><button class="l" id="ax" style="font-size:22px">×</button></div>
- <div class="seg" style="margin:4px 0 14px">${EST.map(e=>`<button class="${t.estado===e?"on":""}" data-ae="${e}">${e}</button>`).join("")}</div>
+ <div class="seg" style="margin:4px 0 14px">${EST.map(e=>`<button class="${estT(t)===e?"on":""}" data-ae="${e}">${e}</button>`).join("")}</div>
  <div class="g g3"><div><div class="note">Responsável</div>${chipsPick("aresp",opsPess(t.projeto),t.resp)}</div>
  <div><div class="note">Deadline (aparece na agenda)</div><input type="date" id="ap" value="${esc(t.prazo)}"></div>
  <div><div class="note">Prioridade</div><div class="seg">${["Normal","Alta"].map(p=>`<button class="${(t.prio||"Normal")===p?"on":""}" data-apr="${p}">${p}</button>`).join("")}</div></div></div>
  <textarea id="ad" rows="2" placeholder="O que é preciso fazer" style="width:100%;margin:12px 0">${esc(t.desc)}</textarea>
  <div class="g g2">${fl("mat","Materiais do manager","para desenvolver a tarefa")}${fl("ent","Entregas da equipa","trabalho desenvolvido")}</div>
- <div class="g g2" style="margin-top:14px"><div class="zona"><b>Passos</b>${ck.map((x,i)=>`<label class="ck"><input type="checkbox" data-ck="${i}" ${x.f?"checked":""}><span>${esc(x.t)}</span></label>`).join("")}<input id="an" placeholder="Adicionar passo e Enter" style="width:100%;margin-top:6px"></div>
- <div class="zona"><b>Conversa</b><div class="conv">${(t.conv||[]).map(m=>`<div class="msg ${m.a===(me||"")?"eu":""}"><span class="note">${esc(m.a||"Equipa")} · ${new Date(m.d).toLocaleString("pt-PT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><div>${esc(m.t)}</div></div>`).join("")||'<p class="note">Dúvidas e respostas ficam aqui.</p>'}</div>
+ <div class="g g2" style="margin-top:14px"><div class="zona"><b>Passos</b><div class="cks">${ck.map((x,i)=>`<div class="ck2${x.f?" ok":""}"><span class="ck-n">${i+1}.</span><input type="checkbox" data-ck="${i}" ${x.f?"checked":""}><input class="ck-t" data-cke="${i}" value="${esc(x.t)}"><button type="button" class="l ck-x" data-ckx="${i}" title="Apagar passo">×</button></div>`).join("")}</div><input id="an" placeholder="${ck.length+1}. Escreve o passo e carrega Enter" style="width:100%;margin-top:6px"></div>
+ <div class="zona"><b>Conversa</b><div class="conv">${(t.conv||[]).map((m,mi)=>`<div class="msg ${m.a===(me||"")?"eu":""}"><span class="note">${esc(m.a||"Equipa")} · ${new Date(m.d).toLocaleString("pt-PT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}${m.a===(me||"")||ADM()?`<button type="button" class="l msg-x" data-amx="${m.d}" title="Apagar mensagem">×</button>`:""}</span><div>${esc(m.t)}</div></div>`).join("")||'<p class="note">Dúvidas e respostas ficam aqui.</p>'}</div>
  <div class="bar" style="margin:8px 0 0"><input id="am" placeholder="Escreve uma mensagem" style="flex:1"><button class="p" data-a="amsg">Enviar</button></div></div></div>
  <div class="bar" style="margin-top:14px"><button class="l" data-a="adel" style="color:var(--bad)">Eliminar tarefa</button></div><div id="dvz"></div>`;
  const cv=$("#aba .conv");if(cv)cv.scrollTop=cv.scrollHeight}
-const upT=async(ch)=>{const t=S.tarefas.find(x=>x.id===tsel);if(t)await save("tarefas",{...t,...ch})};
+const upT=async(ch)=>{const t=S.tarefas.find(x=>x.id===tsel);if(!t)return;Object.assign(t,ch);
+ const a=document.activeElement,fid=a&&a.closest&&a.closest("#aba")?(a.id||(a.dataset.cke!=null?"cke:"+a.dataset.cke:"")):"",pos=a&&a.selectionStart;
+ if($("#aba").open){pintaAba();const el=fid.startsWith("cke:")?$(`[data-cke="${fid.slice(4)}"]`):fid?document.getElementById(fid):null;if(el){if(fid==="am"||fid==="an")el.value="";el.focus();try{if(fid!=="am"&&fid!=="an"&&pos!=null)el.setSelectionRange(pos,pos)}catch(e){}}}
+ try{await save("tarefas",{...t})}catch(e){toast("Não gravou: "+(e.message||e))}};
 async function subir(k,files){window._upl=Date.now();const lb=$(`[data-tka="${k}"]`),est=(c,txt)=>{if(lb&&lb.isConnected){lb.className="anx"+(c?" "+c:"");lb.firstChild.textContent=txt}};
  if(!assets){window._upl=0;return toast("Para anexar, abre a aplicação pelo link da IJS.")}est("a-car","A anexar… ");const novos=[];
  for(const f of files){try{const r=await assets.upload(f);if(!r||!r.id)throw new Error("sem resposta da Drive");novos.push({t:f.name,u:r.url||"https://drive.google.com/file/d/"+r.id+"/view",id:r.id,a:me||"",d:Date.now()})}catch(e){toast("Não anexou "+f.name+": "+(e?.message||e))}}
@@ -643,14 +678,19 @@ document.addEventListener("click",async e=>{if(!e.target.closest("#aba,[data-qr]
  if(g("data-a")==="adel"){if(e.target.dataset.c){await del("tarefas",t.id);return $("#aba").close()}e.target.dataset.c=1;e.target.textContent="Confirmar eliminação";return}
 });
 async function enviarMsg(){const v=$("#am").value.trim(),t=S.tarefas.find(y=>y.id===tsel);if(!v||!t)return;$("#am").value="";await upT({conv:[...(t.conv||[]),{a:me||"Equipa",t:v,d:Date.now()}]})}
-document.addEventListener("click",e=>{if(e.target.closest("[data-tka]"))window._upl=Date.now()},true);
+document.addEventListener("click",e=>{if(e.target.closest("[data-tka]"))window._upl=Date.now();
+ const t=S.tarefas.find(y=>y.id===tsel);if(!t)return;const x=e.target.closest("[data-ckx],[data-amx]");if(!x)return;e.stopPropagation();
+ if(x.dataset.ckx!=null){const l=[...(t.check||[])];l.splice(+x.dataset.ckx,1);upT({check:l})}
+ if(x.dataset.amx!=null){upT({conv:(t.conv||[]).filter(m=>String(m.d)!==x.dataset.amx)})}},true);
 document.addEventListener("change",e=>{if(!e.target.closest("#aba"))return;const t=S.tarefas.find(y=>y.id===tsel);
  if(e.target.id==="at")upT({titulo:e.target.value});if(e.target.id==="ap")upT({prazo:e.target.value});if(e.target.id==="ad")upT({desc:e.target.value});
+ if(e.target.dataset.cke!=null){const l=[...t.check],i=+e.target.dataset.cke,v=e.target.value.trim();if(v)l[i]={...l[i],t:v};else l.splice(i,1);return upT({check:l})}
  if(e.target.dataset.ck!=null){const l=[...t.check];l[+e.target.dataset.ck]={...l[+e.target.dataset.ck],f:e.target.checked};upT({check:l})}
  if(e.target.dataset.up)subir(e.target.dataset.up,[...e.target.files])});
 document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;
  if(e.target.id==="qt"){e.preventDefault();qadd()}if(e.target.id==="qo"){e.preventDefault();$("[data-a=oadd]").click()}
  if(e.target.id==="am"){e.preventDefault();enviarMsg()}
+ if(e.target.dataset&&e.target.dataset.cke!=null){e.preventDefault();e.target.blur();return}
  if(e.target.id==="an"){e.preventDefault();const v=e.target.value.trim(),t=S.tarefas.find(y=>y.id===tsel);if(v&&t)upT({check:[...(t.check||[]),{t:v,f:false}]})}});
 
 /* ---------- formulários ---------- */
