@@ -230,6 +230,14 @@ input:hover,textarea:hover{border-color:rgba(143,203,255,.3)}
  .dc-g{grid-template-columns:1fr 1fr;gap:12px}.dc-cp{min-height:120px;padding:16px}.dc-ac{opacity:1}
  #subs iframe{padding-top:56px;background:#0f1218;box-sizing:border-box}
 }
+</style><style id="movel2">
+@media (max-width:820px){
+ .drg,[data-pt="otim"],.apps,.app-c,#nav a[href^="#app-"],#nav a.mx[href="#analise"]{display:none!important}
+ *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation-duration:.01s!important;transition-duration:.08s!important}
+ .card,.pc,.col,.dc-cp,dialog,.zona{box-shadow:none!important}
+ body{background:#0f1218!important}
+ .card:hover,.dc-p:hover,.cal>div:not(.h):hover{transform:none!important}
+}
 </style></head><body>
 <div class="nuv" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="app">
@@ -700,7 +708,8 @@ const _b=id=>{const h=new TextDecoder().decode(Uint8Array.from(atob(document.get
 function sub(v){const w=$("#subs");document.documentElement.classList.toggle("emsub",!!SUBS[v]);document.documentElement.classList.toggle("full",!!SUBS[v]);for(const k in SUBS){let f=w.querySelector(`[data-s=${k}]`);if(k===v&&!f){f=document.createElement("iframe");f.dataset.s=k;f.src=document.getElementById("emb-"+SUBS[k])?(_u[k]||(_u[k]=_b("emb-"+SUBS[k]))):(SUBS[k]==="p"?"painel.html":"grantline.html")+"?v="+(window.IJS_V||"");f.title=k;w.appendChild(f)}if(f)f.hidden=k!==v}let vb=$("#subvolta");if(!vb){vb=document.createElement("button");vb.id="subvolta";vb.textContent="‹ Voltar";vb.onclick=()=>{location.hash=proj?"#tarefas":"#inicio"};document.body.appendChild(vb)}vb.hidden=!SUBS[v];
  if(SUBS[v]){if(0){const b=document.createElement("a");b.id="subback";b.className="sub-back";b.innerHTML="<button>‹ Voltar ao projeto</button>";b.href="#tarefas";w.appendChild(b)}$("#fab").style.visibility="hidden";return true}const sb=$("#subback");if(sb)sb.hidden=true;return false}
 function render(){const a=document.activeElement,k=a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.type!=="file"&&!a.closest("dialog")&&(a.id||a.name)?{id:a.id,n:a.name,v:a.value,s:a.selectionStart,e:a.selectionEnd}:null;render0();if(k){const b=k.id?document.getElementById(k.id):document.querySelector(`[name="${k.n}"]`);if(b&&b!==a){b.value=k.v;b.focus();try{b.setSelectionRange(k.s,k.e)}catch(x){}}}}
-function render0(){const v=view();if(sub(v))return;
+const MOVEL=()=>matchMedia("(max-width:820px)").matches;
+function render0(){let v=view();if(MOVEL()&&(v.startsWith("app-")||v==="analise")){location.replace("#inicio");v="inicio";if(ptab==="otim")ptab="tarefas"}if(sub(v))return;
  navR();
  const f={inicio,tarefas,reunioes,equipa}[v]||inicio;$("#m").innerHTML=f();$("#fab").style.visibility=["tarefas","reunioes","equipa"].includes(v)&&!(v==="tarefas"&&!proj)?"visible":"hidden";if(v==="analise")chart()}
 document.addEventListener("click",e=>{const g=a=>e.target.closest(`[${a}]`)?.getAttribute(a);let x;
