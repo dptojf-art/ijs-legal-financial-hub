@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="IJS Hub"><meta name="theme-color" content="#0f1218"><script>window.IJS_V="17"</script><script src="config.js?v=10"></script>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="IJS Hub"><meta name="theme-color" content="#0f1218"><script>window.IJS_V="18"</script><script src="config.js?v=10"></script>
 <title>DEP. JF Central</title>
 <meta name="claude:search" content="Plataforma partilhada do departamento: tarefas por projeto e responsável, calendário de reuniões, fundos e candidaturas, fluxo de caixa com análise financeira e comentários. Várias pessoas usam ao mesmo tempo e veem as alterações em direto. Visual limpo, painéis flutuantes, acento azul claro.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -804,6 +804,8 @@ document.addEventListener("drop",e=>{const c=e.target.closest("[data-col]");if(!
  if(t&&t.estado!==c.dataset.col)save("tarefas",{...t,estado:c.dataset.col,log:[...(t.log||[]),{d:Date.now(),a:me||"Equipa",t:"Estado: "+c.dataset.col}]});drag=null});
 addEventListener("hashchange",render);addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(navR,200)});
 
+/* ao abrir a app começa sempre no Início (nunca dentro do Fluxo de Caixa ou da Grantline) */
+if(/^#(app-|analise)/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#inicio");
 if(document.getElementById("emb-p"))render();else addEventListener("DOMContentLoaded",render);
 
 (async()=>{const tm=setTimeout(()=>toast("Sem ligação à base partilhada. Abre a aplicação no claude.ai com sessão iniciada."),10000);
