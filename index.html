@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="IJS Hub"><meta name="theme-color" content="#0f1218"><script>window.IJS_V="12"</script><script src="config.js?v=10"></script>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="IJS Hub"><meta name="theme-color" content="#0f1218"><script>window.IJS_V="13"</script><script src="config.js?v=10"></script>
 <title>DEP. JF Central</title>
 <meta name="claude:search" content="Plataforma partilhada do departamento: tarefas por projeto e responsável, calendário de reuniões, fundos e candidaturas, fluxo de caixa com análise financeira e comentários. Várias pessoas usam ao mesmo tempo e veem as alterações em direto. Visual limpo, painéis flutuantes, acento azul claro.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -242,7 +242,7 @@ input:hover,textarea:hover{border-color:rgba(143,203,255,.3)}
  .card,.side,.pc,.t,.d,.seg,dialog,.zona,.col{background-color:#1a1f27!important}
  .card:hover,.dc-p:hover,.cal>div:not(.h):hover{transform:none!important}
 }
-</style></head><body>
+</style><style>.nadm [data-a="nm"],.nadm [data-em],.nadm .pj-s{display:none!important}.nadm .pj-h{pointer-events:none}</style></head><body>
 <div class="nuv" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="app">
 <aside><div class="side"><h1>DEP. JF Central<small>Plataforma partilhada</small></h1>
@@ -295,6 +295,7 @@ const mcp={callTool:async(srv,tool,a)=>{if(tool==="search_files")return{payload:
 /* seletor de ficheiros fixo: não desaparece quando o ecrã se atualiza */
 window.escolherFicheiros=(multi,aceita)=>new Promise(ok=>{let i=document.getElementById("gfu");if(!i){i=document.createElement("input");i.type="file";i.id="gfu";i.style.cssText="position:fixed;left:-9999px;opacity:0";document.documentElement.appendChild(i)}
  i.multiple=!!multi;i.accept=aceita||"";i.value="";i.onchange=()=>{ok([...i.files]);i.value=""};i.click()});
+window.__call=GS?call:null;
 window.claude={use:async n=>n==="db"?db:!GS?null:n==="user"?user:n==="assets"?assets:n==="mcp"?mcp:null};
 if(GS){const acessos=async()=>{let L;try{L=await call("listarPessoas")}catch(e){return aviso(e.message||e)}
  const d=document.createElement("dialog");d.style.cssText="border:0;border-radius:18px;padding:22px;background:#1b1d22;color:#eee;width:min(640px,92vw);font:14px system-ui";
@@ -312,7 +313,7 @@ if(GS){const acessos=async()=>{let L;try{L=await call("listarPessoas")}catch(e){
  const outra=API?`<button type="button" class="en-o" id="en-out" style="background:none;border:0;cursor:pointer">Usar outra conta Google</button>`:`<a class="en-o" href="https://accounts.google.com/AccountChooser?continue=${encodeURIComponent(EXEC)}" target="_top">Usar outra conta Google</a>`;
  let dentro=false;
  const ligaOutra=()=>{const b=ent.querySelector("#en-out");if(b)b.onclick=async()=>{const t=TOKEN;TOKEN=null;try{localStorage.removeItem("ijs-ses")}catch(e){}if(t)post("sair",[],t.token).catch(()=>{});dentro=false;window.__pedeLogin(true)}};
- const verificar=()=>call("quem").then(u=>{EU=u;const v=vv();const dom=/@ijs\.com\.pt$/i.test(u.email||"");
+ const verificar=()=>call("quem").then(u=>{EU=u;window.__EU=u;try{window.dispatchEvent(new Event("ijs-eu"))}catch(x){}const v=vv();const dom=/@ijs\.com\.pt$/i.test(u.email||"");
   if(!dom){v.className="en-v ko";v.innerHTML=`✕ <span><b>${u.email||"Conta desconhecida"}</b> não é uma conta IJS</span>`;aa().innerHTML=outra;ligaOutra();return}
   if(dentro){ent.classList.add("sai");setTimeout(()=>ent.remove(),400);return}
   v.className="en-v ok";v.innerHTML=`<span style="color:#5fd39a">✓</span><span>Conta verificada<br><b>${u.email}</b></span>`;
@@ -401,7 +402,7 @@ const curMand=()=>MAND()[1],curSem=()=>{const m=new Date().getMonth();return m>=
 const SEMS=["1.º semestre","2.º semestre"];
 const pjSel=p=>{const c=S.pastas.find(x=>x.id==="eq-"+PA[p])||{};return {m:c.mandato||curMand(),s:c.semestre||curSem()}};
 const naEq=(m,p)=>{const k=pjSel(p);return m.projeto===p&&(m.mandato||curMand())===k.m&&(m.semestre||curSem())===k.s};
-function fEq(p){const k=pjSel(p),c=S.pastas.find(x=>x.id==="eq-"+PA[p])||{id:"eq-"+PA[p]};
+function fEq(p){if(!ADM())return toast("Só o Diretor de JF pode alterar as equipas.");const k=pjSel(p),c=S.pastas.find(x=>x.id==="eq-"+PA[p])||{id:"eq-"+PA[p]};
  abrir(`<h3 style="margin:0">${esc(p)}</h3><p class="note">Escolhe o mandato e o semestre a mostrar. As pessoas ficam associadas a cada um, por isso a equipa de semestres anteriores mantém-se guardada.</p><div class="note">Mandato</div>${chipsPick("mandato",MAND().map(x=>({v:x,l:x})),k.m)}<div class="note">Semestre</div>${chipsPick("semestre",SEMS.map(x=>({v:x,l:x})),k.s)}`,
  f=>save("pastas",{...c,mandato:f.mandato,semestre:f.semestre}))}
 function equipa(){
@@ -541,8 +542,9 @@ function tarefas(){
  <div class="pg"><i style="width:${ts.length?c/ts.length*100:0}%"></i></div><div class="av">${ms.slice(0,6).map(m=>`<i title="${esc(m.nome)}">${esc(ini(m.nome))}</i>`).join("")}</div></button>`}).join("")}</div>`}
  const c=PC[proj];
  const head=`<div class="bar"><button class="l" data-pj="">‹ Projetos</button></div><div class="bar" style="align-items:flex-end"><div style="flex:1"><h2 style="color:${c}">${proj}</h2></div>
- ${(()=>{const f=S.pastas.find(x=>x.id===PA[proj])?.f;return f&&/^https:\/\//.test(f.u)?`<a href="${esc(f.u)}" target="_blank" rel="noopener"><button>Pasta ↗</button></a>`:""})()}<button class="l" data-a="pd">Pasta da Drive</button></div>
- <div class="bar"><div class="seg">${[["tarefas","Tarefas"],["docs","Documentos"],["otim","Aplicações"]].map(([k,l])=>`<button class="${ptab===k?"on":""}" data-pt="${k}">${l}</button>`).join("")}</div></div>`;
+ ${DRIVE_PJ[proj]&&TEM(proj)?`<a href="https://drive.google.com/drive/folders/${DRIVE_PJ[proj]}" target="_blank" rel="noopener"><button>Pasta na Drive ↗</button></a>`:""}</div>
+ <div class="bar"><div class="seg">${(TEM(proj)?[["tarefas","Tarefas"],["docs","Documentos"],["otim","Aplicações"]]:[["tarefas","Tarefas"]]).map(([k,l])=>`<button class="${ptab===k?"on":""}" data-pt="${k}">${l}</button>`).join("")}</div></div>`;
+ if(!TEM(proj)&&ptab!=="tarefas")ptab="tarefas";
  if(ptab==="otim")return head+otim();
  if(ptab==="docs")return head+docsV();
  const ts=S.tarefas.filter(t=>t.projeto===proj&&(!fil.r||t.resp===fil.r)),ms=S.membros.filter(m=>m.projeto===proj);
@@ -552,33 +554,38 @@ function tarefas(){
  <div class="bar" style="margin-top:14px"><div class="seg"><button class="${!fil.r?"on":""}" data-fr="">Todos</button>${ms.map(m=>`<button class="${fil.r===m.id?"on":""}" data-fr="${esc(m.id)}">${esc(m.nome.split(" ")[0])}</button>`).join("")}</div></div>
  <div class="kan" style="--c:${c}">${EST.map(e=>{const l=ts.filter(t=>t.estado===e).sort((a,b)=>(a.prazo||"9").localeCompare(b.prazo||"9"));
  return `<div class="col" data-col="${e}"><h3>${e}<span>${l.length}</span></h3>${l.map(cardT).join("")||'<p class="note" style="text-align:center">Sem tarefas</p>'}</div>`}).join("")}</div>`}
-/* ---------- Documentos do projeto: pastas e ficheiros ---------- */
-let dpasta="";
-const dFilhos=p=>S.docs.filter(d=>d.projeto===proj&&(d.pai||"")===p);
-const dCam=id=>{const o=[];let d=S.docs.find(x=>x.id===id);while(d){o.unshift(d);d=S.docs.find(x=>x.id===d.pai)}return o};
-const dConta=id=>{const f=S.docs.filter(d=>d.pai===id);return f.length};
-const DCOR=["#8fcbff","#c9a4ff","#7fd8a8","#f2c57c","#ff8f99","#6fd0e8"];
-function docsV(){const c=PC[proj],L=dFilhos(dpasta),ps=L.filter(d=>d.tipo==="pasta").sort((a,b)=>a.nome.localeCompare(b.nome)),fs=L.filter(d=>d.tipo!=="pasta").sort((a,b)=>(b.d||0)-(a.d||0));
- const cam=dCam(dpasta);
- return `<div class="dc-top"><div class="dc-cam">${dpasta?`<button class="dc-vt" data-dcp="${esc(S.docs.find(d=>d.id===dpasta)?.pai||"")}" title="Voltar">‹</button>`:""}<button class="l" data-dcp="">${esc(proj)}</button>${cam.map(d=>`<span>›</span><button class="l" data-dcp="${esc(d.id)}">${esc(d.nome)}</button>`).join("")}</div><span style="flex:1"></span>
- <button data-a="dcnova">+ Nova pasta</button><label class="anx" id="dcl" title="Anexar documentos a esta pasta">📎 Anexar<input type="file" id="dcu" multiple hidden></label></div>
- ${!ps.length&&!fs.length?`<div class="dc-vz"><div class="dc-fd" style="--c:${c}"><i></i></div><p>${dpasta?"Pasta vazia.":"Ainda sem documentos neste projeto."} Cria uma pasta ou anexa ficheiros.</p></div>`:""}
- ${ps.length?`<div class="dc-g">${ps.map((d,i)=>{const n=dConta(d.id),k=d.cor||c;return `<div class="dc-p" style="--c:${k}" data-dco="${esc(d.id)}"><div class="dc-tab"></div><div class="dc-cp"><div class="dc-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><b>${esc(d.nome)}</b><span>${n} ${n===1?"item":"itens"}</span></div><div class="dc-ac"><button class="l" data-dcr="${esc(d.id)}" title="Mudar o nome">✎</button><button class="l" data-dcx="${esc(d.id)}" title="Eliminar">🗑</button></div></div>`}).join("")}</div>`:""}
- ${fs.length?`<h3 class="dc-h">Ficheiros</h3><div class="dc-fl">${fs.map(d=>{const u=fxUrl(d.f||{});return `<div class="dc-f"><span class="stk-x">${esc(fxExt(d.nome))}</span>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(d.nome)}</a>`:`<span>${esc(d.nome)}</span>`}<span class="note">${esc(d.por||"")} · ${d.d?new Date(d.d).toLocaleDateString("pt-PT"):""}</span><button class="l" data-dcr="${esc(d.id)}" title="Mudar o nome">✎</button><button class="l" data-dcx="${esc(d.id)}" title="Eliminar">🗑</button></div>`}).join("")}</div>`:""}`}
-function dcNome(d){const nv=!d;d=d||{id:uid(),projeto:proj,pai:dpasta,tipo:"pasta",nome:"",cor:""};
- abrir(`<h3 style="margin:0">${nv?"Nova pasta":d.tipo==="pasta"?"Mudar a pasta":"Mudar o nome"}</h3><label>Nome<input name="nome" required value="${esc(d.nome)}" placeholder="Ex.: Propostas, Contratos, Atas"></label>${d.tipo==="pasta"?`<div class="note">Cor</div>${chipsPick("cor",DCOR.map(x=>({v:x,l:"●",c:x})),d.cor||DCOR[0])}`:""}`,
- f=>save("docs",{...d,...f,por:d.por||me||"",d:d.d||Date.now()}));setTimeout(()=>$("#fm [name=nome]")?.focus(),50)}
-async function dcApaga(id){const tudo=[id];for(let i=0;i<tudo.length;i++)S.docs.filter(d=>d.pai===tudo[i]).forEach(d=>tudo.push(d.id));for(const x of tudo)await del("docs",x)}
-document.addEventListener("click",e=>{const g=a=>e.target.closest(`[${a}]`)?.getAttribute(a);let x;
+/* ---------- Documentos do projeto = pasta do projeto na Drive (lê e grava diretamente na Drive) ---------- */
+let dpasta="";const DRV={},DRVa={};
+const dKey=()=>proj+"|"+dpasta;
+const dTam=n=>n>1048576?(n/1048576).toFixed(1)+" MB":n>1024?Math.round(n/1024)+" KB":n+" B";
+const dExt=(n,m)=>/folder/.test(m||"")?"":/google-apps\.document/.test(m)?"DOC":/spreadsheet/.test(m)?"FOLHA":/presentation/.test(m)?"SLIDES":fxExt(n);
+async function dCarrega(k,forca){if(!window.__call)return;if(DRVa[k]&&!forca)return;DRVa[k]=1;const [p,id]=k.split("|");
+ try{DRV[k]=await window.__call("drvListar",p,id||"")}catch(e){DRV[k]={erro:e.message||String(e)}}DRVa[k]=0;if(view()==="tarefas"&&ptab==="docs"&&dKey()===k)render()}
+function docsV(){const c=PC[proj];if(!window.__call)return '<p class="empty">Os documentos ligam à Drive: abre a app pelo link da IJS.</p>';
+ const k=dKey(),d=DRV[k];if(!d){dCarrega(k);return '<div class="dc-vz"><span class="en-sp" style="display:inline-block;width:22px;height:22px;border-width:3px"></span><p>A abrir a pasta da Drive…</p></div>'}
+ if(d.erro)return `<div class="dc-vz"><p>${esc(d.erro)}</p><button data-a="dcref">Tentar outra vez</button></div>`;
+ const cam=d.cam||[],sobe=cam.length>1?cam[cam.length-2].id:"";
+ return `<div class="dc-top"><div class="dc-cam">${dpasta&&dpasta!==d.raiz?`<button class="dc-vt" data-dcp="${esc(sobe===d.raiz?"":sobe)}" title="Voltar">‹</button>`:""}<button class="l" data-dcp="">${esc(proj)}</button>${cam.slice(1).map(x=>`<span>›</span><button class="l" data-dcp="${esc(x.id)}">${esc(x.nome)}</button>`).join("")}</div><span style="flex:1"></span>
+ <button class="l" data-a="dcref" title="Atualizar">↻</button><a href="${esc(d.url)}" target="_blank" rel="noopener"><button>Abrir na Drive ↗</button></a><button data-a="dcnova">+ Nova pasta</button><label class="anx" id="dcl" title="Anexar à pasta da Drive">📎 Anexar<input type="file" id="dcu" multiple hidden></label></div>
+ ${!d.pastas.length&&!d.ficheiros.length?`<div class="dc-vz"><div class="dc-fd" style="--c:${c}"><i></i></div><p>Pasta vazia. Cria uma pasta ou anexa ficheiros: ficam logo na Drive.</p></div>`:""}
+ ${d.pastas.length?`<div class="dc-g">${d.pastas.map(p=>`<div class="dc-p" style="--c:${c}" data-dco="${esc(p.id)}"><div class="dc-tab"></div><div class="dc-cp"><div class="dc-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><b>${esc(p.nome)}</b><span>${new Date(p.mod).toLocaleDateString("pt-PT")}</span></div><div class="dc-ac"><button class="l" data-dcr="${esc(p.id)}" data-n="${esc(p.nome)}" title="Mudar o nome">✎</button><button class="l" data-dcx="${esc(p.id)}" title="Pôr no lixo da Drive">🗑</button></div></div>`).join("")}</div>`:""}
+ ${d.ficheiros.length?`<h3 class="dc-h">Ficheiros</h3><div class="dc-fl">${d.ficheiros.map(f=>`<div class="dc-f"><span class="stk-x">${esc(dExt(f.nome,f.mime)||"FICH")}</span><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a><span class="note">${f.tam?dTam(f.tam)+" · ":""}${new Date(f.mod).toLocaleDateString("pt-PT")}</span><button class="l" data-dcr="${esc(f.id)}" data-n="${esc(f.nome)}" title="Mudar o nome">✎</button><button class="l" data-dcx="${esc(f.id)}" title="Pôr no lixo da Drive">🗑</button></div>`).join("")}</div>`:""}`}
+function dcNome(id,nome){const nv=!id;abrir(`<h3 style="margin:0">${nv?"Nova pasta na Drive":"Mudar o nome"}</h3><label>Nome<input name="nome" required value="${esc(nome||"")}" placeholder="Ex.: Propostas, Contratos, Atas"></label>`,
+ async f=>{const k=dKey();try{nv?await window.__call("drvCriarPasta",proj,dpasta,f.nome):await window.__call("drvRenomear",proj,id,f.nome)}catch(e){toast(e.message);throw e}dCarrega(k,true)});setTimeout(()=>$("#fm [name=nome]")?.focus(),50)}
+document.addEventListener("click",async e=>{const g=a=>e.target.closest(`[${a}]`)?.getAttribute(a);let x;
  if(e.target.closest('[data-a="dcnova"]'))return dcNome();
- if((x=g("data-dcr"))){e.stopPropagation();return dcNome(S.docs.find(d=>d.id===x))}
- if((x=g("data-dcx"))){e.stopPropagation();const b=e.target.closest("[data-dcx]");if(!b.dataset.c){b.dataset.c=1;b.textContent="Eliminar?";b.classList.add("dc-conf");setTimeout(()=>{if(b.isConnected){b.dataset.c="";b.textContent="🗑";b.classList.remove("dc-conf")}},3000);return}return dcApaga(x)}
+ if(e.target.closest('[data-a="dcref"]')){delete DRV[dKey()];return render()}
+ if((x=g("data-dcr"))){e.stopPropagation();return dcNome(x,e.target.closest("[data-dcr]").dataset.n)}
+ if((x=g("data-dcx"))){e.stopPropagation();const b=e.target.closest("[data-dcx]");if(!b.dataset.c){b.dataset.c=1;b.textContent="Apagar?";b.classList.add("dc-conf");setTimeout(()=>{if(b.isConnected){b.dataset.c="";b.textContent="🗑";b.classList.remove("dc-conf")}},3000);return}
+  const k=dKey();try{await window.__call("drvApagar",proj,x);toast("Foi para o lixo da Drive (pode ser reposto durante 30 dias)")}catch(er){toast(er.message)}return dCarrega(k,true)}
  if((x=g("data-dco"))){dpasta=x;return render()}
  if((x=g("data-dcp"))!=null){dpasta=x;return render()}});
-async function dcSobe(files){const lb=$("#dcl");if(!assets)return toast("Para anexar, abre a aplicação pelo link da IJS.");
- window._upl=Date.now();lb.className="anx a-car";lb.firstChild.textContent="A anexar… ";let ok=0;const pai=dpasta,pj=proj;
- for(const f of files){try{const r=await assets.upload(f);if(!r||!r.id)throw new Error("sem resposta da Drive");await save("docs",{id:uid(),projeto:pj,pai,tipo:"ficheiro",nome:f.name,f:{id:r.id,u:r.url||"https://drive.google.com/file/d/"+r.id+"/view",t:f.name},por:me||"",d:Date.now()});ok++}catch(x){toast("Não anexou "+f.name+": "+(x?.message||x))}}
- window._upl=0;render();const l2=$("#dcl");if(l2){l2.className="anx "+(ok?"a-ok":"a-err");l2.firstChild.textContent=ok?(ok===1?"✓ Anexado ":"✓ "+ok+" anexados "):"✕ Falhou ";setTimeout(()=>{if(l2.isConnected){l2.className="anx";l2.firstChild.textContent="📎 Anexar"}},4000)}}
+async function dcSobe(files){const lb=$("#dcl");if(!window.__call)return toast("Para anexar, abre a aplicação pelo link da IJS.");window._upl=Date.now();lb.className="anx a-car";lb.firstChild.textContent="A enviar para a Drive… ";let ok=0;const k=dKey(),pj=proj,pa=dpasta;
+ for(const f of files){try{if(f.size>20*1048576)throw new Error("mais de 20 MB");const r=new FileReader(),b=await new Promise((o,x)=>{r.onload=()=>o(String(r.result).split(",")[1]);r.onerror=x;r.readAsDataURL(f)});await window.__call("drvCarregar",pj,pa,f.name,f.type||"application/octet-stream",b);ok++}catch(x){toast("Não anexou "+f.name+": "+(x?.message||x))}}
+ window._upl=0;await dCarrega(k,true);const l2=$("#dcl");if(l2){l2.className="anx "+(ok?"a-ok":"a-err");l2.firstChild.textContent=ok?(ok===1?"✓ Na Drive ":"✓ "+ok+" na Drive "):"✕ Falhou ";setTimeout(()=>{if(l2.isConnected){l2.className="anx";l2.firstChild.textContent="📎 Anexar"}},4000)}}
+/* a pasta aberta volta a ler a Drive quando voltas à app e a cada 30 s (vê o que outros puseram na Drive) */
+setInterval(()=>{if(!document.hidden&&view()==="tarefas"&&ptab==="docs"&&proj&&!document.querySelector("dialog[open]"))dCarrega(dKey(),true)},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&view()==="tarefas"&&ptab==="docs"&&proj)dCarrega(dKey(),true)});
 function cardT(t){const ck=t.check||[],f=ck.filter(c=>c.f).length,pr=t.estado==="Concluída"?100:ck.length?Math.round(f/ck.length*100):0,at=t.prazo&&t.prazo<hoje()&&t.estado!=="Concluída";
  return `<div class="t" style="--c:${PC[t.projeto]}" draggable="true" data-t="${esc(t.id)}"><h4>${esc(t.titulo)}</h4><div class="meta"><span class="mini" style="--c:${PC[t.projeto]}">${esc(ini(nome(t.resp)))}</span>${t.prazo?`<span class="tag ${at?"r":""}">${dt(t.prazo).slice(0,5)}</span>`:""}${t.prio==="Alta"?'<span class="tag r">Alta</span>':""}
  ${(t.mat||[]).length?`<span>${t.mat.length} materiais</span>`:""}${(t.ent||[]).length?`<span style="color:var(--ok)">${t.ent.length} entregas</span>`:""}${(t.conv||[]).length?`<span>${t.conv.length} msg</span>`:""}</div>${ck.length?`<div class="pg"><i style="width:${pr}%"></i></div>`:""}</div>`}
@@ -652,7 +659,7 @@ const optM=v=>`<option value="">Sem responsável</option>`+S.membros.map(m=>`<op
 function abrir(html,ok,delFn){$("#fm").innerHTML=`<button type="button" class="dl-x" aria-label="Fechar" onclick="this.closest('dialog').close()">✕</button>`+html+`<div class="bar" style="margin:6px 0 0">${delFn?'<button type="button" class="l" id="dx" style="color:var(--bad)">Eliminar</button>':""}<span style="flex:1"></span><button type="button" id="cx">Cancelar</button><button class="p" type="submit">Guardar</button></div>`;
  const d=$("#dl");window._cvId=null;d.showModal();$("#cx").onclick=()=>d.close();if(delFn)$("#dx").onclick=async()=>{if($("#dx").dataset.c){await delFn();d.close()}else{$("#dx").dataset.c=1;$("#dx").textContent="Confirmar eliminação"}};
  $("#fm").onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData($("#fm")));try{await ok(f);d.close();render()}catch(x){}}}
-function fM(id,pj){const m0=S.membros.find(x=>x.id===id),p0=pj||PROJ[0],k=pjSel(p0),m=m0||{id:uid(),projeto:p0,papel:"Consultor",mandato:k.m,semestre:k.s};
+function fM(id,pj){if(!ADM())return toast("Só o Diretor de JF pode alterar as equipas.");const m0=S.membros.find(x=>x.id===id),p0=pj||PROJ[0],k=pjSel(p0),m=m0||{id:uid(),projeto:p0,papel:"Consultor",mandato:k.m,semestre:k.s};
  abrir(`<h3 style="margin:0">${m0?"Editar pessoa":"Nova pessoa"}</h3><label>Nome<input name="nome" required value="${esc(m.nome)}"></label><label>Email IJS<input name="email" type="email" placeholder="nome@ijs.com.pt" value="${esc(m.email)}"></label><div class="note">Projeto</div>${chipsPick("projeto",opsProj(),m.projeto)}<div class="note">Papel</div>${chipsPick("papel",["Manager","Consultor","Trainee","Direção"].map(x=>({v:x,l:x})),m.papel)}<div class="note">Mandato</div>${chipsPick("mandato",MAND().map(x=>({v:x,l:x})),m.mandato||curMand())}<div class="note">Semestre</div>${chipsPick("semestre",SEMS.map(x=>({v:x,l:x})),m.semestre||curSem())}`,
  f=>save("membros",{...m,...f}),id&&(()=>del("membros",id)))}
 function fR(id,dia,tipo,pj){const r=S.reunioes.find(x=>x.id===id)||{id:uid(),data:dia||hoje(),hora:"",dur:"60",part:[],tipo:tipo||"Reunião",projeto:pj||"",titulo:pj?"Reunião "+pj:""};const nw=r.tipo==="Network";
@@ -716,7 +723,11 @@ function sub(v){const w=$("#subs");document.documentElement.classList.toggle("em
  if(SUBS[v]){if(0){const b=document.createElement("a");b.id="subback";b.className="sub-back";b.innerHTML="<button>‹ Voltar ao projeto</button>";b.href="#tarefas";w.appendChild(b)}$("#fab").style.visibility="hidden";return true}const sb=$("#subback");if(sb)sb.hidden=true;return false}
 function render(){const a=document.activeElement,k=a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.type!=="file"&&!a.closest("dialog")&&(a.id||a.name)?{id:a.id,n:a.name,v:a.value,s:a.selectionStart,e:a.selectionEnd}:null;render0();if(k){const b=k.id?document.getElementById(k.id):document.querySelector(`[name="${k.n}"]`);if(b&&b!==a){b.value=k.v;b.focus();try{b.setSelectionRange(k.s,k.e)}catch(x){}}}}
 const MOVEL=()=>matchMedia("(max-width:820px)").matches;
-function render0(){let v=view();if(MOVEL()&&(v.startsWith("app-")||v==="analise")){location.replace("#inicio");v="inicio";if(ptab==="otim")ptab="tarefas"}if(sub(v))return;
+const ADM=()=>!window.__EU||window.__EU.perfil==="admin";
+const TEM=p=>ADM()||((window.__EU&&window.__EU.projetos)||[]).includes(p);
+const DRIVE_PJ={"Contabilidade":"1_cxpY9mfYHTvT8dH-2_PlKBW-Qw6vmX0","Contratos e Orçamentação":"1LvsPyb2SxHoMLUs0wHqg6_cra22Ldtpa","Análise Financeira":"12KpIARkfA4S1w3tbxlQKndraniskwh7g","Gestão de Riscos Jurídicos":"1Vft-KNoUf1_8E0C8FYqwBDlMHC2zd69U"};
+addEventListener("ijs-eu",()=>{document.documentElement.classList.toggle("nadm",!ADM());try{render()}catch(e){}});
+function render0(){let v=view();if((v==="app-financas"&&!TEM("Análise Financeira")&&!TEM("Contabilidade"))||(v==="app-fundos"&&!TEM("Gestão de Riscos Jurídicos"))||(MOVEL()&&(v.startsWith("app-")||v==="analise"))){location.replace("#inicio");v="inicio";if(ptab==="otim")ptab="tarefas"}if(sub(v))return;
  navR();
  const f={inicio,tarefas,reunioes,equipa}[v]||inicio;$("#m").innerHTML=f();$("#fab").style.visibility=["tarefas","reunioes","equipa"].includes(v)&&!(v==="tarefas"&&!proj)?"visible":"hidden";if(v==="analise")chart()}
 document.addEventListener("click",e=>{const g=a=>e.target.closest(`[${a}]`)?.getAttribute(a);let x;
