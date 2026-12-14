@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="IJS Hub"><meta name="theme-color" content="#0f1218"><script>window.IJS_V="20"</script><script src="config.js?v=10"></script>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="IJS Hub"><meta name="theme-color" content="#0f1218"><script>window.IJS_V="21"</script><script src="config.js?v=10"></script>
 <title>DEP. JF Central</title>
 <meta name="claude:search" content="Plataforma partilhada do departamento: tarefas por projeto e responsável, calendário de reuniões, fundos e candidaturas, fluxo de caixa com análise financeira e comentários. Várias pessoas usam ao mesmo tempo e veem as alterações em direto. Visual limpo, painéis flutuantes, acento azul claro.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -399,7 +399,7 @@ function inicio(){
 
 
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]}"/></svg>`;
-function navR(){const v=view(),fin=false;const PJ=`<div class="gr">Projetos <span>· clica para abrir, arrasta para a agenda</span></div>`+opsProj(true).map(o=>`<a class="mx pjn ${v==="tarefas"&&proj===o.v&&o.v?"on":""}" href="#tarefas" draggable="true" data-dp="${esc(o.v)}" data-pjn="${esc(o.v)}" style="--c:${o.c}"><i class="bol"></i><span>${esc(o.l)}</span></a>`).join("");$("#nav").innerHTML=GRUPOS.map(([g,it])=>(g?`<div class="gr">${g}</div>`:"")+it.map(([k,l])=>k==="comentarios"
+function navR(){const v=view(),fin=false;const PJ=`<div class="gr">Projetos <span>· clica para abrir, arrasta para a agenda</span></div>`+opsProj(true).map(o=>`<a class="mx pjn ${v==="tarefas"&&(proj===o.v&&o.v||(!o.v&&proj==="Departamento"))?"on":""}" href="#tarefas" draggable="true" data-dp="${esc(o.v)}" data-pjn="${esc(o.v)}" style="--c:${o.c}"><i class="bol"></i><span>${esc(o.l)}</span></a>`).join("");$("#nav").innerHTML=GRUPOS.map(([g,it])=>(g?`<div class="gr">${g}</div>`:"")+it.map(([k,l])=>k==="comentarios"
  ?`<a class="mx" href="#comentarios" target="_blank" rel="noopener">${ico(k)}<span>${l}</span></a>`
  :`<a href="#${k}" class="${v===k||false?"on":""} ${k==="analise"?"mx":""}">${ico(k)}<span>${innerWidth<820?{fundos:"Fundos",financas:"Finanças",reunioes:"Agenda"}[k]||l:l}</span></a>`).join("")+(g==="Equipa e projetos"?PJ:"")).join("")}
 const ini=n=>String(n||"?").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
@@ -551,7 +551,7 @@ const chipsPickG=(nome,val)=>{val=val||[];
  return `<div class="chp chg" data-chp="${nome}" data-multi="1"><input type="hidden" name="${nome}" value="${esc(val.join(","))}">${grupos.map(([p,ms])=>`<div class="chg-g"><div class="chg-h"><span class="bol" style="background:${PC[p]}"></span>${esc(p)}<button type="button" class="l chg-t" data-todos="${esc(ms.map(m=>m.id).join(","))}">todos</button></div><div class="chg-l">${ms.map(bt).join("")}</div></div>`).join("")}${outros.length?`<div class="chg-g"><div class="chg-h">Outros</div><div class="chg-l">${outros.map(bt).join("")}</div></div>`:""}${!grupos.length&&!outros.length?'<p class="note">Adiciona pessoas em Equipa.</p>':""}</div>`};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-todos]");if(!b)return;e.preventDefault();const w=b.closest(".chp"),h=w.querySelector("input[type=hidden]"),ids=b.dataset.todos.split(","),cur=new Set(h.value.split(",").filter(Boolean)),todos=ids.every(i=>cur.has(i));
  ids.forEach(i=>todos?cur.delete(i):cur.add(i));h.value=[...cur].join(",");w.querySelectorAll(".ch").forEach(x=>x.classList.toggle("on",cur.has(x.dataset.v)))});
-const opsPess=p=>S.membros.filter(m=>!p||m.projeto===p).map(m=>({v:m.id,l:m.nome,c:PC[m.projeto],av:1}));
+const opsPess=p=>(p&&p!=="Departamento"?S.membros.filter(m=>m.projeto===p):S.membros.filter((m,i,a)=>a.findIndex(x=>(x.email||x.nome)===(m.email||m.nome))===i)).map(m=>({v:m.id,l:m.nome,c:PC[m.projeto],av:1}));
 document.addEventListener("click",e=>{const b=e.target.closest(".chp .ch");if(!b)return;const w=b.closest(".chp"),h=w.querySelector("input");
  if(w.dataset.multi){b.classList.toggle("on");h.value=[...w.querySelectorAll(".ch.on")].map(x=>x.dataset.v).join(",")}
  else{const was=b.classList.contains("on");w.querySelectorAll(".ch").forEach(x=>x.classList.remove("on"));if(!was||w.dataset.req){b.classList.add("on");h.value=b.dataset.v}else h.value=""}});
@@ -567,11 +567,11 @@ function tarefas(){
  const c=PC[proj];
  const head=`<div class="bar"><button class="l" data-pj="">‹ Projetos</button></div><div class="bar" style="align-items:flex-end"><div style="flex:1"><h2 style="color:${c}">${proj}</h2></div>
  ${DRIVE_PJ[proj]&&TEM(proj)?`<a href="https://drive.google.com/drive/folders/${DRIVE_PJ[proj]}" target="_blank" rel="noopener"><button>Pasta na Drive ↗</button></a>`:""}</div>
- <div class="bar"><div class="seg">${(TEM(proj)?[["tarefas","Tarefas"],["docs","Documentos"],["otim","Aplicações"]]:[["tarefas","Tarefas"]]).map(([k,l])=>`<button class="${ptab===k?"on":""}" data-pt="${k}">${l}</button>`).join("")}</div></div>`;
- if(!TEM(proj)&&ptab!=="tarefas")ptab="tarefas";
+ <div class="bar"><div class="seg">${(TEM(proj)&&proj!=="Departamento"?[["tarefas","Tarefas"],["docs","Documentos"],["otim","Aplicações"]]:[["tarefas","Tarefas"]]).map(([k,l])=>`<button class="${ptab===k?"on":""}" data-pt="${k}">${l}</button>`).join("")}</div></div>`;
+ if((!TEM(proj)||proj==="Departamento")&&ptab!=="tarefas")ptab="tarefas";
  if(ptab==="otim")return head+otim();
  if(ptab==="docs")return head+docsV();
- const ts=S.tarefas.filter(t=>t.projeto===proj&&(!fil.r||t.resp===fil.r)),ms=S.membros.filter(m=>m.projeto===proj);
+ const dep=proj==="Departamento",ts=S.tarefas.filter(t=>(dep?(!t.projeto||t.projeto==="Departamento"):t.projeto===proj)&&(!fil.r||t.resp===fil.r)),ms=dep?S.membros.filter((m,i,a)=>a.findIndex(x=>(x.email||x.nome)===(m.email||m.nome))===i):S.membros.filter(m=>m.projeto===proj);
  return head+`<div class="card qa" style="--c:${c}"><input id="qt" placeholder="Nova tarefa: escreve e carrega Enter para criar">
  <div class="meta" style="gap:8px">${ms.map(m=>`<button type="button" class="ch ${qa.resp===m.id?"on":""}" data-qr="${esc(m.id)}" style="--c:${c}"><i>${esc(ini(m.nome))}</i>${esc(m.nome.split(" ")[0])}</button>`).join("")||'<span class="note">Adiciona pessoas em Equipa.</span>'}
  <span style="flex:1"></span><div class="seg">${[["","Sem prazo"],[dAdd(1),"Amanhã"],[dAdd(3),"3 dias"],[dAdd(7),"1 semana"],[dAdd(14),"2 semanas"]].map(([v,l])=>`<button type="button" class="${qa.prazo===v?"on":""}" data-qp="${v}">${l}</button>`).join("")}</div><input type="hidden" id="qp" value="${esc(qa.prazo)}"><button class="p" data-a="qadd">Criar</button></div></div>
@@ -752,7 +752,7 @@ function fDia(k){const FE={...feriados(+k.slice(0,4))},fe=FE[k],rs=evDia(k),ts=S
  $("#fm").innerHTML=`<button type="button" class="dl-x" onclick="this.closest('dialog').close()">✕</button><h3 style="margin:0 0 2px">${esc(tit.charAt(0).toUpperCase()+tit.slice(1))}</h3>${fe?`<div class="tag" style="color:var(--wa)">${esc(fe)}</div>`:""}
  <div class="dia2"><section class="dia-p"><h4>Marcar neste dia</h4>
   <div class="dia-b"><button type="button" class="p" data-dnr="${k}">+ Reunião</button><button type="button" data-dnn="${k}">+ Atividade network</button></div>
-  <div class="dia-nt"><b>Nova tarefa com prazo neste dia</b><input id="dnt" placeholder="O que é preciso fazer"><div class="note">Projeto</div>${chipsPick("dntp",pjs.map(p=>({v:p,l:p,c:PC[p]})),pjs[0]||"")}<button type="button" class="p" id="dntb" style="margin-top:8px">Criar tarefa</button></div></section>
+  <div class="dia-nt"><b>Nova tarefa com prazo neste dia</b><input id="dnt" placeholder="O que é preciso fazer"><div class="note">Projeto</div>${chipsPick("dntp",[{v:"Departamento",l:"Departamento",c:PC.Departamento},...pjs.map(p=>({v:p,l:p,c:PC[p]}))],"")}<div class="note" style="opacity:.75">Sem projeto escolhido: tarefa departamental.</div><button type="button" class="p" id="dntb" style="margin-top:8px">Criar tarefa</button></div></section>
  <section class="dia-p"><h4>Neste dia <span class="note">${rs.length+ts.length}</span></h4><div class="dia-l">
   ${rs.map(r=>`<button type="button" class="dia-i" style="--c:${corR(r)}" data-r="${esc(r.id)}"><span class="dia-k">${r.tipo==="Network"?"Network":esc(r.hora||"")}</span><span><b>${esc(r.titulo)}</b><small>${esc(r.tipo==="Network"?"Atividade network":(r.projeto||"Departamento"))}${(r.part||[]).length?" · "+r.part.length+" participantes":""}</small></span></button>`).join("")}
   ${ts.map(t=>`<button type="button" class="dia-i dia-t${estT(t)==="Concluída"?" ok":""}" style="--c:${PC[t.projeto]||"#97a2b0"}" data-t="${esc(t.id)}"><span class="dia-k">${t.prazo?"Prazo":"Tarefa"}</span><span><b>${esc(t.titulo)}</b><small>${esc(t.projeto)} · ${esc(nome(t.resp))} · ${esc(estT(t))}</small></span></button>`).join("")}
@@ -760,7 +760,7 @@ function fDia(k){const FE={...feriados(+k.slice(0,4))},fe=FE[k],rs=evDia(k),ts=S
  $("#dl").showModal();
  $("#fm").onclick=async e=>{const a=e.target.closest("[data-dnr],[data-dnn],#dntb");if(!a)return;e.preventDefault();
   if(a.dataset.dnr){return fR(null,k)}if(a.dataset.dnn){return fR(null,k,"Network")}
-  const t=$("#dnt").value.trim(),p=$("[name=dntp]").value||pjs[0];if(!t)return $("#dnt").focus();if(!p)return toast("Escolhe o projeto");
+  const t=$("#dnt").value.trim(),p=$("[name=dntp]").value||"Departamento";if(!t)return $("#dnt").focus();
   a.disabled=true;await save("tarefas",{id:uid(),titulo:t,projeto:p,resp:"",prazo:k,estado:"Por fazer",prio:"Normal",distribuida:hoje(),distPor:me||"",check:[],mat:[],ent:[],conv:[]});toast("Tarefa criada");render();fDia(k)};
  $("#fm").onsubmit=e=>e.preventDefault();setTimeout(()=>$("#dnt")?.focus(),60)}
 /* ---------- conversa da reunião (como no Fluxo de Caixa) ---------- */
@@ -825,7 +825,7 @@ document.addEventListener("click",e=>{const g=a=>e.target.closest(`[${a}]`)?.get
  if((x=g("data-cm"))!=null)return fC(x);if((x=g("data-rp")))return fRp(x);
  if((x=g("data-rs"))){const c=S.comentarios.find(y=>y.id===x);return save("comentarios",{...c,estado:c.estado==="Resolvido"?"Aberto":"Resolvido"})}
  if((x=g("data-cf"))){$("#m").dataset.cf=x;return render()}
- if((x=g("data-pjn"))!=null){if(!x){e.preventDefault();return}proj=x;ptab="tarefas";dpasta="";if(view()==="tarefas"){e.preventDefault();render()}return}
+ if((x=g("data-pjn"))!=null){if(!x)x="Departamento";proj=x;ptab="tarefas";dpasta="";if(view()==="tarefas"){e.preventDefault();render()}return}
  if((x=g("data-dp"))!=null){arm=arm===x?null:x;return render()}
  if((x=g("data-dia"))){if(arm!==null){const p=arm;arm=null;return fR(null,x,null,p||"")}return fDia(x)}});
 document.addEventListener("change",e=>{if(e.target.id==="fp"){fil.p=e.target.value;render()}if(e.target.id==="fr"){fil.r=e.target.value;render()}if(e.target.id==="fm2"){fmes=e.target.value;render()}});
