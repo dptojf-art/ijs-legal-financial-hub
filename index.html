@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="IJS Hub"><meta name="theme-color" content="#0f1218"><script>window.IJS_V="19"</script><script src="config.js?v=10"></script>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="IJS Hub"><meta name="theme-color" content="#0f1218"><script>window.IJS_V="20"</script><script src="config.js?v=10"></script>
 <title>DEP. JF Central</title>
 <meta name="claude:search" content="Plataforma partilhada do departamento: tarefas por projeto e responsável, calendário de reuniões, fundos e candidaturas, fluxo de caixa com análise financeira e comentários. Várias pessoas usam ao mesmo tempo e veem as alterações em direto. Visual limpo, painéis flutuantes, acento azul claro.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -244,7 +244,19 @@ input:hover,textarea:hover{border-color:rgba(143,203,255,.3)}
 }
 </style><style>.nadm [data-a="nm"],.nadm [data-em],.nadm .pj-s{display:none!important}.nadm .pj-h{pointer-events:none}</style><style>.nadm .so-adm,.nadm #bkb{display:none!important}.ac-l{display:flex;flex-direction:column;gap:8px;margin-top:12px}.ac-i{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln);flex-wrap:wrap}.ac-x{color:var(--bad)!important}.ac-o{display:flex!important;flex-direction:row!important;text-align:left;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid var(--ln);margin-top:8px;cursor:pointer}.ac-o input[type=radio],.ac-o input[type=checkbox]{width:18px!important;flex:none;min-height:0;margin-top:4px}.ac-o small{display:block;color:var(--mu);font-size:13px;margin-top:2px}</style><style>.t-voa{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;box-shadow:0 20px 40px rgba(0,0,0,.6)!important;opacity:.95}.kan .t{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.col.sobre{outline:2px dashed var(--ac);outline-offset:-4px;background:rgba(143,203,255,.06)!important}
 .kan{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.cks{display:flex;flex-direction:column;gap:6px;margin:8px 0}.ck2{display:flex;align-items:center;gap:8px}.ck2 .ck-n{color:var(--mu);font-size:13px;min-width:18px}.ck2 input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none}.ck2 .ck-t{flex:1;min-height:36px;padding:6px 10px;background:transparent;border-color:transparent}.ck2 .ck-t:hover,.ck2 .ck-t:focus{border-color:var(--ln);background:var(--pn2)}.ck2.ok .ck-t{text-decoration:line-through;color:var(--mu)}.ck-x,.msg-x{min-height:0!important;padding:0 6px!important;font-size:16px;color:var(--mu)}.msg-x{float:right;margin-left:6px}.msg-x:hover,.ck-x:hover{color:var(--bad)}</style><style>.chg{display:flex;flex-direction:column;gap:10px}.chg-g{display:flex;flex-direction:column;gap:6px}.chg-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu);font-weight:600}.chg-h .bol{width:8px;height:8px;border-radius:50%}.chg-t{min-height:0!important;padding:0 6px!important;font-size:12px;margin-left:auto}.chg-l{display:flex;flex-wrap:wrap;gap:6px}.dc-oc{opacity:.45}</style></head><body>
+.cks{display:flex;flex-direction:column;gap:6px;margin:8px 0}.ck2{display:flex;align-items:center;gap:8px}.ck2 .ck-n{color:var(--mu);font-size:13px;min-width:18px}.ck2 input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none}.ck2 .ck-t{flex:1;min-height:36px;padding:6px 10px;background:transparent;border-color:transparent}.ck2 .ck-t:hover,.ck2 .ck-t:focus{border-color:var(--ln);background:var(--pn2)}.ck2.ok .ck-t{text-decoration:line-through;color:var(--mu)}.ck-x,.msg-x{min-height:0!important;padding:0 6px!important;font-size:16px;color:var(--mu)}.msg-x{float:right;margin-left:6px}.msg-x:hover,.ck-x:hover{color:var(--bad)}</style><style>.chg{display:flex;flex-direction:column;gap:10px}.chg-g{display:flex;flex-direction:column;gap:6px}.chg-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu);font-weight:600}.chg-h .bol{width:8px;height:8px;border-radius:50%}.chg-t{min-height:0!important;padding:0 6px!important;font-size:12px;margin-left:auto}.chg-l{display:flex;flex-wrap:wrap;gap:6px}.dc-oc{opacity:.45}</style><style>
+.ev.dl{background:color-mix(in srgb,var(--c) 30%,transparent)!important;border:0!important;border-left:4px solid var(--c)!important;font-weight:600;color:#fff!important}
+.ev.dl::before{content:"● ";color:var(--c)}.ev.dl.ok{opacity:.45;text-decoration:line-through}
+.dia2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}@media(max-width:820px){.dia2{grid-template-columns:1fr}}
+dialog:has(.dia2){width:min(860px,96vw)}
+.dia-p{background:rgba(255,255,255,.035);border:1px solid var(--ln);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.dia-p h4{margin:0;font-size:15px;display:flex;gap:8px;align-items:center}
+.dia-b{display:flex;gap:8px;flex-wrap:wrap}.dia-nt{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--ln)}
+.dia-l{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto}
+.dia-i{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-left:4px solid var(--c);box-shadow:none;min-height:0}
+.dia-i span:last-child{display:flex;flex-direction:column;min-width:0}.dia-i b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dia-i small{color:var(--mu);font-size:12.5px}
+.dia-k{font-size:11.5px;font-weight:700;color:var(--c);min-width:58px}.dia-t.ok{opacity:.5}.dia-t.ok b{text-decoration:line-through}
+</style></head><body>
 <div class="nuv" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="app">
 <aside><div class="side"><h1>DEP. JF Central<small>Plataforma partilhada</small></h1>
@@ -733,6 +745,24 @@ document.addEventListener("input",e=>{if(e.target.name!=="email"||!e.target.clos
 document.addEventListener("click",async e=>{const lb=e.target.closest("label.anx,label[data-tka]");if(!lb)return;const inp=lb.querySelector("input[type=file]");if(!inp)return;e.preventDefault();e.stopPropagation();
  const files=await escolherFicheiros(inp.multiple);if(!files.length)return;
  if(inp.id==="dcu")return dcSobe(files);if(inp.dataset.up)return subir(inp.dataset.up,files);if(inp.id==="dfu")return fxSobe(files)},true);
+/* ---------- janela do dia na agenda: marcar | o que está marcado ---------- */
+function fDia(k){const FE={...feriados(+k.slice(0,4))},fe=FE[k],rs=evDia(k),ts=S.tarefas.filter(t=>(t.prazo||t.distribuida)===k);
+ const d=new Date(k+"T12:00"),tit=d.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long"});
+ const pjs=PROJ.filter(p=>TEM(p));
+ $("#fm").innerHTML=`<button type="button" class="dl-x" onclick="this.closest('dialog').close()">✕</button><h3 style="margin:0 0 2px">${esc(tit.charAt(0).toUpperCase()+tit.slice(1))}</h3>${fe?`<div class="tag" style="color:var(--wa)">${esc(fe)}</div>`:""}
+ <div class="dia2"><section class="dia-p"><h4>Marcar neste dia</h4>
+  <div class="dia-b"><button type="button" class="p" data-dnr="${k}">+ Reunião</button><button type="button" data-dnn="${k}">+ Atividade network</button></div>
+  <div class="dia-nt"><b>Nova tarefa com prazo neste dia</b><input id="dnt" placeholder="O que é preciso fazer"><div class="note">Projeto</div>${chipsPick("dntp",pjs.map(p=>({v:p,l:p,c:PC[p]})),pjs[0]||"")}<button type="button" class="p" id="dntb" style="margin-top:8px">Criar tarefa</button></div></section>
+ <section class="dia-p"><h4>Neste dia <span class="note">${rs.length+ts.length}</span></h4><div class="dia-l">
+  ${rs.map(r=>`<button type="button" class="dia-i" style="--c:${corR(r)}" data-r="${esc(r.id)}"><span class="dia-k">${r.tipo==="Network"?"Network":esc(r.hora||"")}</span><span><b>${esc(r.titulo)}</b><small>${esc(r.tipo==="Network"?"Atividade network":(r.projeto||"Departamento"))}${(r.part||[]).length?" · "+r.part.length+" participantes":""}</small></span></button>`).join("")}
+  ${ts.map(t=>`<button type="button" class="dia-i dia-t${estT(t)==="Concluída"?" ok":""}" style="--c:${PC[t.projeto]||"#97a2b0"}" data-t="${esc(t.id)}"><span class="dia-k">${t.prazo?"Prazo":"Tarefa"}</span><span><b>${esc(t.titulo)}</b><small>${esc(t.projeto)} · ${esc(nome(t.resp))} · ${esc(estT(t))}</small></span></button>`).join("")}
+  ${!rs.length&&!ts.length?'<p class="note" style="margin:6px 0">Nada marcado neste dia.</p>':""}</div></section></div>`;
+ $("#dl").showModal();
+ $("#fm").onclick=async e=>{const a=e.target.closest("[data-dnr],[data-dnn],#dntb");if(!a)return;e.preventDefault();
+  if(a.dataset.dnr){return fR(null,k)}if(a.dataset.dnn){return fR(null,k,"Network")}
+  const t=$("#dnt").value.trim(),p=$("[name=dntp]").value||pjs[0];if(!t)return $("#dnt").focus();if(!p)return toast("Escolhe o projeto");
+  a.disabled=true;await save("tarefas",{id:uid(),titulo:t,projeto:p,resp:"",prazo:k,estado:"Por fazer",prio:"Normal",distribuida:hoje(),distPor:me||"",check:[],mat:[],ent:[],conv:[]});toast("Tarefa criada");render();fDia(k)};
+ $("#fm").onsubmit=e=>e.preventDefault();setTimeout(()=>$("#dnt")?.focus(),60)}
 /* ---------- conversa da reunião (como no Fluxo de Caixa) ---------- */
 const iniR=n=>String(n||"?").trim().split(/\s+/).map(p=>p[0]).slice(0,2).join("").toUpperCase();
 const RAP_R=["Li o documento","Tenho uma dúvida","Vou levar isto à reunião","Visto, está certo"];
@@ -797,7 +827,7 @@ document.addEventListener("click",e=>{const g=a=>e.target.closest(`[${a}]`)?.get
  if((x=g("data-cf"))){$("#m").dataset.cf=x;return render()}
  if((x=g("data-pjn"))!=null){if(!x){e.preventDefault();return}proj=x;ptab="tarefas";dpasta="";if(view()==="tarefas"){e.preventDefault();render()}return}
  if((x=g("data-dp"))!=null){arm=arm===x?null:x;return render()}
- if((x=g("data-dia"))){if(arm!==null){const p=arm;arm=null;return fR(null,x,null,p||"")}return fR(null,x)}});
+ if((x=g("data-dia"))){if(arm!==null){const p=arm;arm=null;return fR(null,x,null,p||"")}return fDia(x)}});
 document.addEventListener("change",e=>{if(e.target.id==="fp"){fil.p=e.target.value;render()}if(e.target.id==="fr"){fil.r=e.target.value;render()}if(e.target.id==="fm2"){fmes=e.target.value;render()}});
 let drag=null,dragP=null;document.addEventListener("dragstart",e=>{drag=e.target.closest("[data-t]")?.dataset.t;dragP=e.target.closest("[data-dp]")?.dataset.dp??null});
 document.addEventListener("dragover",e=>{if(e.target.closest("[data-col]")||(dragP!==null&&e.target.closest("[data-dia]")))e.preventDefault()});
